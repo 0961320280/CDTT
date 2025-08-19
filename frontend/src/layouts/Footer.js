@@ -12,9 +12,9 @@ const Footer = () => {
                             <div className="footer-widget">
                                 <h3>Contact us</h3>
                                 <div className="footer-contact-info">
-                                    <p><i className="fas fa-map-marker-alt"></i> 192222 đường 11, Phường Phước Bình</p>
-                                    <p><i className="fas fa-phone"></i> 0865109547</p>
-                                    <p><i className="fas fa-envelope"></i> duongTranThuc2003@gmail.com</p>
+                                    <p><i className="fas fa-map-marker-alt"></i> 192222 đường 11, Phường Phước Long B, Quận 9, TP.HCM</p>
+                                    <p><i className="fas fa-phone"></i> 0961320280</p>
+                                    <p><i className="fas fa-envelope"></i> TranThuc2003@gmail.com</p>
                                     <p><i className="fas fa-clock"></i> Mon-Sat 10:00pm - 7:00pm</p>
                                 </div>
                             </div>

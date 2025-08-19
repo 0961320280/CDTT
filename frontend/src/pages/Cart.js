@@ -110,6 +110,26 @@ const Cart = () => {
     navigate("/checkout")
   }
 
+  // Thêm hàm thanh toán ZaloPay
+  const handleZaloPay = async () => {
+    const amount = calculateSubtotal();
+    try {
+      const res = await fetch('http://localhost/TranThuc_CDTT_Laravel/public/api/payment/zalopay', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ amount })
+      });
+      const data = await res.json();
+      if (data && data.order_url) {
+        window.location.href = data.order_url;
+      } else {
+        toast.error('Không tạo được đơn thanh toán!');
+      }
+    } catch (err) {
+      toast.error('Lỗi khi kết nối ZaloPay!');
+    }
+  };
+
   if (loading) {
     return (
       <div className="cart-loading">
@@ -241,6 +261,10 @@ const Cart = () => {
             </div>
             <button onClick={handleCheckout} className="checkout-btn">
               Tiến hành thanh toán
+            </button>
+            {/* Nút thanh toán ZaloPay */}
+            <button onClick={handleZaloPay} className="zalopay-btn" style={{marginTop: 12, background: '#0068ff', color: '#fff', border: 'none', padding: '12px 0', borderRadius: 6, width: '100%', fontWeight: 600, fontSize: 16}}>
+              Thanh toán qua ZaloPay
             </button>
           </div>
         </div>

@@ -52,7 +52,7 @@ const AllPosts = () => {
         <div className="all-posts-container">
             <div className="posts-header">
                 <h1>Tin Tức & Bài Viết</h1>
-                <p>Khám phá những tin tức mới nhất về nước hoa và làm đẹp</p>
+                <p>Khám phá những tin tức mới nhất về sản phẩm của chúng tôi</p>
             </div>
 
             <div className="posts-grid">

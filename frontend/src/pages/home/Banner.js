@@ -1,7 +1,7 @@
 import React from 'react';
 import './Banner.css';
 import { Link } from 'react-router-dom';
-import ba2 from '../../assets/images/ba2.png';
+import ba3 from '../../assets/images/ba3.png';
 
 const Banner = () => {
     return (
@@ -28,7 +28,7 @@ const Banner = () => {
                         </div>
                         <div className="banner-image-container">
                             <img
-                                src={ba2}
+                                src={ba3}
                                 alt="Thức Trần- F1 Plant Seeds"
                                 className="banner-image"
                             />

@@ -11,29 +11,27 @@ function Dashboard() {
     });
 
     useEffect(() => {
-        // In a real application, you would fetch this data from your API
+        // Gọi API lấy tất cả đơn hàng để tính tổng doanh thu và tổng số đơn hàng
         const fetchDashboardData = async () => {
             try {
-                // Mock data for demonstration
-                setStats({
-                    totalProducts: 42,
-                    totalOrders: 156,
-                    totalRevenue: 12500,
-                    recentOrders: [
-                        { id: 1, customer: 'Nguyễn Văn A', date: '2024-02-08', amount: 1560000, status: 'Completed' },
-                        { id: 2, customer: 'Trần Thị B', date: '2024-02-08', amount: 2400000, status: 'Processing' },
-                        { id: 3, customer: 'Lê Văn C', date: '2024-02-07', amount: 890000, status: 'Shipped' },
-                        { id: 4, customer: 'Phạm Thị D', date: '2024-02-07', amount: 1200000, status: 'Completed' },
-                        { id: 5, customer: 'Hoàng Văn E', date: '2024-02-06', amount: 3500000, status: 'Processing' }
-                    ]
-                });
+                const ordersRes = await axios.get('http://localhost/TranThuc_CDTT_Laravel/public/api/orders');
+                const orders = Array.isArray(ordersRes.data) ? ordersRes.data : (ordersRes.data.data || []);
+                const totalRevenue = orders.reduce((sum, order) => sum + (order.amount || 0), 0);
+                setStats(prev => ({
+                    ...prev,
+                    totalOrders: orders.length,
+                    totalRevenue,
+                    recentOrders: orders.slice(0, 5) // 5 đơn gần nhất
+                }));
             } catch (error) {
-                console.error('Error fetching dashboard data:', error);
+                console.error('Error fetching orders:', error);
             }
         };
-
         fetchDashboardData();
     }, []);
+
+    // Tính tổng doanh thu từ recentOrders
+    const totalOrderRevenue = stats.recentOrders.reduce((sum, order) => sum + order.amount, 0);
 
     return (
         <div>
@@ -51,12 +49,16 @@ function Dashboard() {
                     <FaShoppingBag className="icon" />
                 </div>
                 <div className="stat-card revenue">
-                    <h3>Doanh thu</h3>
+                    <h3>Tổng doanh thu</h3>
                     <div className="value">
                         {stats.totalRevenue.toLocaleString('vi-VN')}đ
                     </div>
                     <FaDollarSign className="icon" />
                 </div>
+            </div>
+            {/* Thêm tổng doanh thu từ đơn hàng */}
+            <div style={{ margin: '1rem 0', fontWeight: 'bold', color: '#16a34a', fontSize: '18px' }}>
+                Tổng doanh thu đơn hàng: {totalOrderRevenue.toLocaleString('vi-VN')}đ
             </div>
             
             <div className="table-container">

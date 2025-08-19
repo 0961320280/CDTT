@@ -36,6 +36,22 @@ function Home() {
         }
     }
 
+    useEffect(() => {
+        const script = document.createElement("script");
+        script.src = "https://app.tudongchat.com/js/chatbox.js";
+        script.async = true;
+        script.onload = () => {
+            if (window.TuDongChat) {
+                const tudong_chatbox = new window.TuDongChat('E9n4NXxl3u7t6sVwAx1Nk');
+                tudong_chatbox.initial();
+            }
+        };
+        document.body.appendChild(script);
+        return () => {
+            document.body.removeChild(script);
+        };
+    }, []);
+
     return (
         <div className="main-container">
             <div className="content-wrapper">
@@ -66,9 +82,6 @@ function Home() {
                     </div>
                     <div className="contained-section">
                         <Seed />
-                    </div>
-                    <div className="contained-section">
-                        <Chat />
                     </div>
                 </div>
             </div>

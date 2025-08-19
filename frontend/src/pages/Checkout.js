@@ -25,6 +25,8 @@ function Checkout() {
   });
 
   const [userInfo, setUserInfo] = useState(null);
+  const [qrUrl, setQrUrl] = useState(null);
+  const [showQr, setShowQr] = useState(false);
 
   useEffect(() => {
     const userStr = localStorage.getItem('user_site');
@@ -107,6 +109,26 @@ function Checkout() {
       });
     } finally {
       setIsProcessing(false);
+    }
+  };
+
+  // Thêm hàm thanh toán ZaloPay
+  const handleZaloPay = async () => {
+    try {
+      const res = await fetch('http://localhost:8000/api/payment/zalopay', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ amount: totalAmount })
+      });
+      const data = await res.json();
+      if (data && data.order_url) {
+        setQrUrl(data.order_url);
+        setShowQr(true);
+      } else {
+        Swal.fire({ icon: 'error', title: 'Lỗi', text: 'Không tạo được đơn thanh toán!' });
+      }
+    } catch (err) {
+      Swal.fire({ icon: 'error', title: 'Lỗi', text: 'Lỗi khi kết nối ZaloPay!' });
     }
   };
 
@@ -226,10 +248,28 @@ function Checkout() {
               >
                 {isProcessing ? 'Đang xử lý...' : 'Đặt hàng'}
               </button>
+              {/* Nút thanh toán ZaloPay */}
+              <button
+                type="button"
+                className="zalopay-btn"
+                style={{marginTop: 12, background: '#0068ff', color: '#fff', border: 'none', padding: '12px 0', borderRadius: 6, width: '100%', fontWeight: 600, fontSize: 16}}
+                onClick={handleZaloPay}
+              >
+                Thanh toán qua ZaloPay
+              </button>
             </form>
           </div>
         </div>
       </div>
+      {showQr && qrUrl && (
+        <div className="qr-modal">
+          <div className="qr-modal-content">
+            <h3>Quét mã QR để thanh toán qua ZaloPay</h3>
+            <iframe src={qrUrl} title="ZaloPay QR" width="350" height="400" style={{border: 'none'}}></iframe>
+            <button onClick={() => setShowQr(false)} style={{marginTop: 16}}>Đóng</button>
+          </div>
+        </div>
+      )}
     </div>
   );
 }

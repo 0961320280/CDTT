@@ -4,7 +4,7 @@ import './Header.css';
 import { Link, useNavigate } from 'react-router-dom';
 import { useCart } from '../context/CartContext';
 import { useUser } from '../context/UserContext';
-import { FaShoppingCart, FaBars } from 'react-icons/fa';
+import { FaShoppingCart, FaBars, FaUser, FaChevronDown } from 'react-icons/fa';
 
 function Header() {
   const [menus, setMenus] = useState([]);
@@ -97,9 +97,26 @@ function Header() {
           <div className="user-menu-wrapper">
             <button
               className="user-button"
-              onClick={() => setIsUserDropdownOpen(!isUserDropdownOpen)}
+              onClick={() => {
+                if (isLoggedIn) {
+                  navigate('/profile');
+                  setIsUserDropdownOpen(false);
+                } else {
+                  setIsUserDropdownOpen(!isUserDropdownOpen);
+                }
+              }}
             >
-              <span className="user-name">{userInfo.fullname}</span>
+              {userInfo && userInfo.avatar ? (
+                <img src={userInfo.avatar} alt="avatar" className="user-avatar" />
+              ) : (
+                <FaUser style={{ marginRight: 6 }} />
+              )}
+              <span className="user-name">
+                {userInfo && (userInfo.fullname || userInfo.name || userInfo.username) ?
+                  (userInfo.fullname || userInfo.name || userInfo.username) :
+                  'Tài khoản'}
+              </span>
+              <FaChevronDown style={{ marginLeft: 6, fontSize: 12 }} />
             </button>
 
             {isUserDropdownOpen && (

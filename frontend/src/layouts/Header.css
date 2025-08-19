@@ -310,6 +310,17 @@
   color: #16a34a;
 }
 
+.user-button .user-name {
+  margin: 0 4px;
+}
+
+.welcome-text {
+  color: #16a34a;
+  font-weight: 500;
+  margin-right: 12px;
+  font-size: 15px;
+}
+
 /* Responsive Design */
 @media (max-width: 1024px) {
   .header {
